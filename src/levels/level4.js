@@ -106,6 +106,65 @@
         linePoints(880, 455, 1045, 455, 5, { scaleReq: 2.5, tideReq: 'flood', showBadge: true }),
         linePoints(1045, 220, 1045, 455, 5, { scaleReq: 2.5, tideReq: 'flood' })
       ]
+    },
+    {
+      level: 4,
+      phase: 5,
+      name: 'Aqueduct Rosette',
+      hint: 'Precision circular rosette under mirrored lower arc and fast Ebb/Flood surge!',
+      defaultScale: 2.0,
+      availableScales: [1.5, 2.0],
+      allowMirror: true,
+      hitRadius: 20,
+      tide: { enabled: true, period: 8.5, carriageAmpX: 26, driftAmpX: 16 },
+      plaster: {
+        drainRate: 2.65,
+        crusts: [
+          { x: 615, y: 215, startRadius: 12, maxRadius: 34, growthRate: 1.0 },
+          { x: 975, y: 215, startRadius: 12, maxRadius: 34, growthRate: 1.0 }
+        ],
+        droplets: [{ x: 795, y: 360, restore: 18 }]
+      },
+      surgeZones: [
+        { x: 540, y: 335, w: 510, h: 55, fx: 200, fy: 0 }
+      ],
+      strokes: [
+        arcPoints(795, 360, 130, 130, Math.PI, 0, 8, { scaleReq: 2.0 }),
+        arcPoints(795, 360, 130, 130, 0, Math.PI, 8, { scaleReq: 2.0, mirrorReq: true }),
+        arcPoints(795, 360, 68, 68, 0, Math.PI * 2, 7, { scaleReq: 1.5, showBadge: true })
+      ]
+    },
+    {
+      level: 4,
+      phase: 6,
+      name: 'Lantern Dome Breach',
+      hint: 'Fast-drying lime! Grab both moisture droplets while navigating moving beams and crusts.',
+      defaultScale: 2.0,
+      availableScales: [2.0, 2.5, 3.0],
+      allowMirror: true,
+      hitRadius: 20,
+      tide: { enabled: true, period: 8.0, carriageAmpX: 30, carriageAmpY: 16, driftAmpX: 16 },
+      plaster: {
+        startMoisture: 80,
+        drainRate: 3.1,
+        crusts: [
+          { x: 795, y: 295, startRadius: 12, maxRadius: 32, growthRate: 1.0 },
+          { x: 795, y: 430, startRadius: 12, maxRadius: 32, growthRate: 1.0 }
+        ],
+        droplets: [
+          { x: 605, y: 360, restore: 20 },
+          { x: 985, y: 360, restore: 20 }
+        ]
+      },
+      obstacles: [
+        { type: 'moving_beam', x: 745, y: 210, w: 100, h: 16, ampX: 90, speed: 1.7 }
+      ],
+      strokes: [
+        linePoints(530, 180, 1060, 180, 7, { scaleReq: 3.0, showBadge: true }),
+        linePoints(555, 250, 555, 495, 5, { scaleReq: 2.5, tideReq: 'ebb', showBadge: true }),
+        linePoints(1035, 250, 1035, 495, 5, { scaleReq: 2.5, tideReq: 'flood', showBadge: true }),
+        linePoints(615, 535, 975, 535, 6, { scaleReq: 2.0 })
+      ]
     }
   ];
 
