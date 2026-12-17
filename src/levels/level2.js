@@ -1,0 +1,61 @@
+(function (root) {
+  'use strict';
+
+  const Schema = root.Fresco ? root.Fresco.LevelSchema : require('./schema.js');
+  const { linePoints, arcPoints } = Schema;
+
+  // Level 2: Split-Lane Tide Channels (Complex dual-target challenge, Phases 7-12)
+  const LEVEL_2 = [
+    {
+      level: 2,
+      phase: 1,
+      name: 'Ebb & Flood Awakening',
+      hint: 'Tide currents reverse between FLOOD and EBB. Watch the canal bar and trace both arches!',
+      defaultScale: 2.0,
+      availableScales: [2.0],
+      hitRadius: 23,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 11, carriageAmpX: 28, driftAmpX: 16 },
+      plaster: { drainRate: 1.85 },
+      strokes: [
+        arcPoints(620, 360, 105, 130, Math.PI * 0.8, -Math.PI * 0.2, 6, { tideReq: 'ebb' }),
+        arcPoints(970, 360, 105, 130, Math.PI * 1.2, Math.PI * 0.2, 6, { tideReq: 'flood' })
+      ]
+    },
+    {
+      level: 2,
+      phase: 2,
+      name: 'Split-Lane Diptych',
+      hint: 'Left lane unlocks during EBB tide; right lane unlocks during FLOOD tide!',
+      defaultScale: 2.0,
+      availableScales: [2.0],
+      hitRadius: 22,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 10, carriageAmpX: 32, driftAmpX: 14 },
+      plaster: {
+        drainRate: 2.0,
+        droplets: [{ x: 795, y: 205, restore: 16 }]
+      },
+      obstacles: [
+        { type: 'beam', x: 785, y: 250, w: 20, h: 220 }
+      ],
+      gates: [
+        { x: 720, y: 150, w: 18, h: 90, openOn: 'ebb' },
+        { x: 852, y: 480, w: 18, h: 90, openOn: 'flood' }
+      ],
+      strokes: [
+        linePoints(560, 210, 680, 210, 4, { tideReq: 'ebb' }),
+        linePoints(560, 210, 560, 490, 5, { tideReq: 'ebb' }),
+        linePoints(910, 210, 1030, 210, 4, { tideReq: 'flood' }),
+        linePoints(1030, 210, 1030, 490, 5, { tideReq: 'flood' })
+      ]
+    }
+  ];
+
+  root.Fresco = root.Fresco || {};
+  root.Fresco.Levels = root.Fresco.Levels || {};
+  root.Fresco.Levels[2] = LEVEL_2;
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = LEVEL_2;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
