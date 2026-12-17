@@ -49,6 +49,54 @@
         linePoints(910, 210, 1030, 210, 4, { tideReq: 'flood' }),
         linePoints(1030, 210, 1030, 490, 5, { tideReq: 'flood' })
       ]
+    },
+    {
+      level: 2,
+      phase: 3,
+      name: 'Counter-Current Arch',
+      hint: 'Steer gently against the shifting Ebb/Flood current while tracing the dual-lane vault.',
+      defaultScale: 2.0,
+      availableScales: [2.0],
+      hitRadius: 22,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 9.5, carriageAmpX: 38, driftAmpX: 22, driftAmpY: 12 },
+      plaster: {
+        drainRate: 2.15,
+        droplets: [{ x: 795, y: 360, restore: 16 }]
+      },
+      obstacles: [
+        { type: 'beam', x: 640, y: 345, w: 90, h: 18 },
+        { type: 'beam', x: 860, y: 345, w: 90, h: 18 }
+      ],
+      strokes: [
+        arcPoints(625, 290, 95, 95, Math.PI, 0, 6, { tideReq: 'ebb' }),
+        arcPoints(965, 290, 95, 95, Math.PI, 0, 6, { tideReq: 'flood' }),
+        linePoints(625, 440, 965, 440, 6)
+      ]
+    },
+    {
+      level: 2,
+      phase: 4,
+      name: 'Dual-Ratio Split Lanes',
+      hint: 'Combine 1.5x inner lane and 2.5x outer lane while timing Ebb and Flood reversals!',
+      defaultScale: 1.5,
+      availableScales: [1.5, 2.5],
+      hitRadius: 22,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 9.5, carriageAmpX: 26, driftAmpX: 16 },
+      plaster: {
+        drainRate: 2.2,
+        droplets: [{ x: 795, y: 495, restore: 18 }]
+      },
+      obstacles: [
+        { type: 'beam', x: 785, y: 170, w: 20, h: 140 }
+      ],
+      strokes: [
+        linePoints(660, 240, 660, 440, 5, { scaleReq: 1.5, tideReq: 'ebb', showBadge: true }),
+        linePoints(930, 240, 930, 440, 5, { scaleReq: 1.5, tideReq: 'flood', showBadge: true }),
+        linePoints(510, 200, 510, 480, 5, { scaleReq: 2.5, tideReq: 'ebb', showBadge: true }),
+        linePoints(1080, 200, 1080, 480, 5, { scaleReq: 2.5, tideReq: 'flood', showBadge: true })
+      ]
     }
   ];
 
