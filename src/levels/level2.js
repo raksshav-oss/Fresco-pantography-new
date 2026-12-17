@@ -97,6 +97,61 @@
         linePoints(510, 200, 510, 480, 5, { scaleReq: 2.5, tideReq: 'ebb', showBadge: true }),
         linePoints(1080, 200, 1080, 480, 5, { scaleReq: 2.5, tideReq: 'flood', showBadge: true })
       ]
+    },
+    {
+      level: 2,
+      phase: 5,
+      name: 'Rapid Tide Gates',
+      hint: 'Pass through alternating EBB and FLOOD gates before the plaster sets!',
+      defaultScale: 2.0,
+      availableScales: [2.0, 2.5],
+      hitRadius: 21,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 8.5, carriageAmpX: 30, driftAmpX: 18 },
+      plaster: {
+        drainRate: 2.3,
+        droplets: [
+          { x: 645, y: 360, restore: 15 },
+          { x: 945, y: 360, restore: 15 }
+        ]
+      },
+      gates: [
+        { x: 695, y: 210, w: 18, h: 120, openOn: 'ebb' },
+        { x: 877, y: 390, w: 18, h: 120, openOn: 'flood' }
+      ],
+      obstacles: [
+        { type: 'beam', x: 785, y: 280, w: 20, h: 160 }
+      ],
+      strokes: [
+        linePoints(555, 220, 670, 220, 4, { scaleReq: 2.0, tideReq: 'ebb' }),
+        linePoints(555, 220, 555, 490, 5, { scaleReq: 2.0 }),
+        linePoints(920, 500, 1035, 500, 4, { scaleReq: 2.5, tideReq: 'flood', showBadge: true }),
+        linePoints(1035, 220, 1035, 500, 5, { scaleReq: 2.5 })
+      ]
+    },
+    {
+      level: 2,
+      phase: 6,
+      name: 'Venetian Canal Vault',
+      hint: 'Tighter plaster drying! Complete both split-lane vault ribs across Ebb and Flood.',
+      defaultScale: 2.0,
+      availableScales: [2.0, 3.0],
+      hitRadius: 21,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 8.0, carriageAmpX: 34, driftAmpX: 20, driftAmpY: 10 },
+      plaster: {
+        drainRate: 2.4,
+        droplets: [{ x: 795, y: 220, restore: 18 }]
+      },
+      obstacles: [
+        { type: 'beam', x: 715, y: 325, w: 160, h: 20 },
+        { type: 'moving_beam', x: 745, y: 455, w: 100, h: 18, ampX: 80, speed: 1.5 }
+      ],
+      strokes: [
+        arcPoints(620, 360, 100, 130, Math.PI * 0.85, -Math.PI * 0.1, 6, { scaleReq: 2.0, tideReq: 'ebb', showBadge: true }),
+        arcPoints(970, 360, 100, 130, Math.PI * 1.1, Math.PI * 0.15, 6, { scaleReq: 2.0, tideReq: 'flood', showBadge: true }),
+        linePoints(515, 190, 1075, 190, 7, { scaleReq: 3.0, showBadge: true })
+      ]
     }
   ];
 
