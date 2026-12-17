@@ -279,6 +279,16 @@
     // Creeping plaster crusts
     for (let i = 0; i < state.plaster.crusts.length; i++) {
       const c = state.plaster.crusts[i];
+      // Show subtle max-expansion warning ring
+      if (c.radius < c.maxRadius - 1) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.maxRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(139, 119, 87, 0.28)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
       ctx.beginPath();
       ctx.arc(c.x, c.y, c.radius, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(202, 187, 158, 0.92)';

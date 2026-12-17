@@ -58,11 +58,22 @@
     return 1;
   }
 
+  function getCrustPressure(state) {
+    const crusts = state.plaster.crusts || [];
+    if (crusts.length === 0) return 0;
+    let total = 0;
+    for (let i = 0; i < crusts.length; i++) {
+      total += crusts[i].radius / Math.max(1, crusts[i].maxRadius);
+    }
+    return total / crusts.length;
+  }
+
   const Plaster = {
     resetPlaster,
     updatePlaster,
     getPlasterStatus,
-    computeStars
+    computeStars,
+    getCrustPressure
   };
 
   root.Fresco = root.Fresco || {};
