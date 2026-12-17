@@ -17,7 +17,7 @@
       tide: { enabled: false },
       plaster: { drainRate: 1.0 },
       strokes: [
-        arcPoints(795, 420, 170, 165, Math.PI, 0, 9)
+        arcPoints(795, 420, 170, 165, Math.PI, Math.PI * 2, 9)
       ]
     },
     {
@@ -107,8 +107,8 @@
         { type: 'beam', x: 725, y: 310, w: 140, h: 20 }
       ],
       strokes: [
-        arcPoints(795, 360, 160, 140, Math.PI, 0, 8, { scaleReq: 2.0, showBadge: true }),
-        arcPoints(795, 360, 300, 190, Math.PI * 0.92, Math.PI * 0.08, 9, { scaleReq: 3.0, showBadge: true }),
+        arcPoints(795, 360, 160, 140, Math.PI, Math.PI * 2, 8, { scaleReq: 2.0, showBadge: true }),
+        arcPoints(795, 360, 300, 190, Math.PI * 1.08, Math.PI * 1.92, 9, { scaleReq: 3.0, showBadge: true }),
         linePoints(690, 520, 900, 520, 4, { scaleReq: 2.0 })
       ]
     }

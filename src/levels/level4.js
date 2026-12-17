@@ -129,7 +129,7 @@
         { x: 540, y: 335, w: 510, h: 55, fx: 200, fy: 0 }
       ],
       strokes: [
-        arcPoints(795, 360, 130, 130, Math.PI, 0, 8, { scaleReq: 2.0 }),
+        arcPoints(795, 360, 130, 130, Math.PI, Math.PI * 2, 8, { scaleReq: 2.0 }),
         arcPoints(795, 360, 130, 130, 0, Math.PI, 8, { scaleReq: 2.0, mirrorReq: true }),
         arcPoints(795, 360, 68, 68, 0, Math.PI * 2, 7, { scaleReq: 1.5, showBadge: true })
       ]

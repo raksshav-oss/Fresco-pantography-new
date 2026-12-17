@@ -69,8 +69,8 @@
         { type: 'beam', x: 860, y: 345, w: 90, h: 18 }
       ],
       strokes: [
-        arcPoints(625, 290, 95, 95, Math.PI, 0, 6, { tideReq: 'ebb' }),
-        arcPoints(965, 290, 95, 95, Math.PI, 0, 6, { tideReq: 'flood' }),
+        arcPoints(625, 290, 95, 95, Math.PI, Math.PI * 2, 6, { tideReq: 'ebb' }),
+        arcPoints(965, 290, 95, 95, Math.PI, Math.PI * 2, 6, { tideReq: 'flood' }),
         linePoints(625, 440, 965, 440, 6)
       ]
     },
@@ -144,12 +144,12 @@
         droplets: [{ x: 795, y: 220, restore: 18 }]
       },
       obstacles: [
-        { type: 'beam', x: 715, y: 325, w: 160, h: 20 },
+        { type: 'beam', x: 745, y: 325, w: 100, h: 20 },
         { type: 'moving_beam', x: 745, y: 455, w: 100, h: 18, ampX: 80, speed: 1.5 }
       ],
       strokes: [
-        arcPoints(620, 360, 100, 130, Math.PI * 0.85, -Math.PI * 0.1, 6, { scaleReq: 2.0, tideReq: 'ebb', showBadge: true }),
-        arcPoints(970, 360, 100, 130, Math.PI * 1.1, Math.PI * 0.15, 6, { scaleReq: 2.0, tideReq: 'flood', showBadge: true }),
+        arcPoints(620, 360, 100, 130, Math.PI * 0.85, Math.PI * 1.9, 6, { scaleReq: 2.0, tideReq: 'ebb', showBadge: true }),
+        arcPoints(970, 360, 100, 130, Math.PI * 1.1, Math.PI * 2.15, 6, { scaleReq: 2.0, tideReq: 'flood', showBadge: true }),
         linePoints(515, 190, 1075, 190, 7, { scaleReq: 3.0, showBadge: true })
       ]
     }

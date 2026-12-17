@@ -54,7 +54,7 @@
       ],
       strokes: [
         arcPoints(795, 360, 88, 88, 0, Math.PI * 2, 9, { scaleReq: 1.5, showBadge: true }),
-        arcPoints(795, 360, 215, 155, Math.PI, 0, 8, { scaleReq: 2.5, mirrorReq: false, showBadge: true }),
+        arcPoints(795, 360, 215, 155, Math.PI, Math.PI * 2, 8, { scaleReq: 2.5, mirrorReq: false, showBadge: true }),
         arcPoints(795, 360, 215, 155, 0, Math.PI, 8, { scaleReq: 2.5, mirrorReq: true })
       ]
     },
@@ -123,7 +123,7 @@
       strokes: [
         linePoints(515, 210, 515, 510, 6, { scaleReq: 3.0, tideReq: 'ebb', showBadge: true }),
         linePoints(1075, 210, 1075, 510, 6, { scaleReq: 3.0, tideReq: 'flood', showBadge: true }),
-        arcPoints(795, 265, 115, 75, Math.PI, 0, 6, { scaleReq: 1.5, mirrorReq: false, showBadge: true }),
+        arcPoints(795, 265, 115, 75, Math.PI, Math.PI * 2, 6, { scaleReq: 1.5, mirrorReq: false, showBadge: true }),
         arcPoints(795, 455, 115, 75, 0, Math.PI, 6, { scaleReq: 2.0, mirrorReq: true })
       ]
     },
