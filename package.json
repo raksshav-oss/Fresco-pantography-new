@@ -1,0 +1,16 @@
+{
+  "name": "fresco-pantograph",
+  "version": "1.0.0",
+  "description": "Fresco Pantograph — A Renaissance scale-driven 2D HTML5 canvas physics puzzle game with 5 levels and 30 phases.",
+  "main": "index.html",
+  "scripts": {
+    "test": "node tests/verify.js"
+  },
+  "keywords": [
+    "html5-canvas",
+    "physics-puzzle",
+    "pantograph",
+    "game"
+  ],
+  "license": "MIT"
+}
