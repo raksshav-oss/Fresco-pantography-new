@@ -35,6 +35,40 @@
         linePoints(930, 200, 930, 520, 6),
         linePoints(640, 200, 950, 200, 5)
       ]
+    },
+    {
+      level: 1,
+      phase: 3,
+      name: 'Florence Sun Rosette',
+      hint: 'Trace the curved rosette ring and sunbeams across the calm dome section.',
+      defaultScale: 2.0,
+      availableScales: [2.0],
+      hitRadius: 24,
+      tide: { enabled: false },
+      plaster: { drainRate: 1.25 },
+      strokes: [
+        arcPoints(795, 360, 125, 125, 0, Math.PI * 2, 13),
+        linePoints(795, 175, 795, 235, 3),
+        linePoints(795, 485, 795, 545, 3),
+        linePoints(610, 360, 670, 360, 3),
+        linePoints(920, 360, 980, 360, 3)
+      ]
+    },
+    {
+      level: 1,
+      phase: 4,
+      name: 'Fulcrum Scale Shift',
+      hint: 'Use 1.5x (Emerald) for the inner ring, then press E or click 2.5x (Blue) for the outer wings!',
+      defaultScale: 1.5,
+      availableScales: [1.5, 2.5],
+      hitRadius: 24,
+      tide: { enabled: false },
+      plaster: { drainRate: 1.3 },
+      strokes: [
+        arcPoints(795, 360, 95, 95, 0, Math.PI * 2, 9, { scaleReq: 1.5, showBadge: true }),
+        linePoints(495, 260, 495, 460, 5, { scaleReq: 2.5, showBadge: true }),
+        linePoints(1095, 260, 1095, 460, 5, { scaleReq: 2.5, showBadge: true })
+      ]
     }
   ];
 
