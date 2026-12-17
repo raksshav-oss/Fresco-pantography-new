@@ -69,6 +69,48 @@
         linePoints(495, 260, 495, 460, 5, { scaleReq: 2.5, showBadge: true }),
         linePoints(1095, 260, 1095, 460, 5, { scaleReq: 2.5, showBadge: true })
       ]
+    },
+    {
+      level: 1,
+      phase: 5,
+      name: 'Timber Scaffold Passage',
+      hint: 'Guide the brush cleanly around wooden scaffold beams to avoid plaster scuffs.',
+      defaultScale: 2.0,
+      availableScales: [2.0],
+      hitRadius: 23,
+      tide: { enabled: false },
+      plaster: { drainRate: 1.4 },
+      obstacles: [
+        { type: 'beam', x: 690, y: 280, w: 210, h: 22 },
+        { type: 'beam', x: 690, y: 425, w: 210, h: 22 }
+      ],
+      strokes: [
+        linePoints(570, 220, 1020, 220, 6),
+        linePoints(570, 362, 1020, 362, 6),
+        linePoints(570, 505, 1020, 505, 6)
+      ]
+    },
+    {
+      level: 1,
+      phase: 6,
+      name: 'Dome Keystone Finale',
+      hint: 'Switch between 2.0x and 3.0x scales and grab the blue lime droplet to keep plaster wet!',
+      defaultScale: 2.0,
+      availableScales: [2.0, 3.0],
+      hitRadius: 23,
+      tide: { enabled: false },
+      plaster: {
+        drainRate: 1.5,
+        droplets: [{ x: 795, y: 455, restore: 20 }]
+      },
+      obstacles: [
+        { type: 'beam', x: 725, y: 310, w: 140, h: 20 }
+      ],
+      strokes: [
+        arcPoints(795, 360, 160, 140, Math.PI, 0, 8, { scaleReq: 2.0, showBadge: true }),
+        arcPoints(795, 360, 300, 190, Math.PI * 0.92, Math.PI * 0.08, 9, { scaleReq: 3.0, showBadge: true }),
+        linePoints(690, 520, 900, 520, 4, { scaleReq: 2.0 })
+      ]
     }
   ];
 
