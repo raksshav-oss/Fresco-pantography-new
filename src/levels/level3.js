@@ -94,6 +94,59 @@
         arcPoints(795, 285, 165, 115, Math.PI, 0, 7, { mirrorReq: false }),
         arcPoints(795, 440, 165, 115, 0, Math.PI, 7, { mirrorReq: true })
       ]
+    },
+    {
+      level: 3,
+      phase: 5,
+      name: 'Hanging Plumb-Bobs',
+      hint: 'Time your strokes between swinging brass plumb-bobs!',
+      defaultScale: 2.0,
+      availableScales: [2.0, 2.5],
+      allowMirror: true,
+      startMirror: false,
+      hitRadius: 21,
+      tide: { enabled: true, period: 9.5, carriageAmpX: 24, driftAmpX: 14 },
+      plaster: {
+        drainRate: 2.35,
+        droplets: [{ x: 795, y: 520, restore: 18 }]
+      },
+      obstacles: [
+        { type: 'pendulum', pivotX: 675, pivotY: 140, length: 185, speed: 1.8, maxAngle: 0.55, bobRadius: 16 },
+        { type: 'pendulum', pivotX: 915, pivotY: 140, length: 185, speed: 1.8, maxAngle: 0.55, phase: Math.PI, bobRadius: 16 }
+      ],
+      strokes: [
+        linePoints(530, 250, 1060, 250, 7, { scaleReq: 2.5, showBadge: true }),
+        linePoints(560, 420, 1030, 420, 7, { scaleReq: 2.0 })
+      ]
+    },
+    {
+      level: 3,
+      phase: 6,
+      name: 'Grand Apse Mosaic',
+      hint: 'Master mirror mode, plumb-bobs, and split-lane Ebb/Flood timing to complete the apse!',
+      defaultScale: 2.0,
+      availableScales: [1.5, 2.0, 3.0],
+      allowMirror: true,
+      startMirror: false,
+      hitRadius: 20,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 9.0, carriageAmpX: 30, carriageAmpY: 18, driftAmpX: 16 },
+      plaster: {
+        drainRate: 2.5,
+        droplets: [
+          { x: 635, y: 360, restore: 18 },
+          { x: 955, y: 360, restore: 18 }
+        ]
+      },
+      obstacles: [
+        { type: 'pendulum', pivotX: 795, pivotY: 130, length: 160, speed: 1.9, maxAngle: 0.45, bobRadius: 15 }
+      ],
+      strokes: [
+        arcPoints(795, 360, 90, 90, 0, Math.PI * 2, 8, { scaleReq: 1.5, showBadge: true }),
+        linePoints(520, 210, 520, 510, 5, { scaleReq: 3.0, tideReq: 'ebb', showBadge: true }),
+        linePoints(1070, 210, 1070, 510, 5, { scaleReq: 3.0, tideReq: 'flood', showBadge: true }),
+        arcPoints(795, 455, 155, 95, 0, Math.PI, 6, { scaleReq: 2.0, mirrorReq: true })
+      ]
     }
   ];
 
