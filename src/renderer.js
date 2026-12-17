@@ -101,6 +101,20 @@
     ctx.textAlign = 'left';
     ctx.fillText('MINIATURE BLUEPRINT DESK', DESK.x + 12, DESK.y + 20);
 
+    if (state.pantograph.mirror) {
+      ctx.fillStyle = '#7d3c98';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('MIRROR INVERT (M)', DESK.x + DESK.w - 12, DESK.y + 20);
+      ctx.strokeStyle = 'rgba(142, 68, 173, 0.35)';
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(DESK.x + 10, DESK.cy);
+      ctx.lineTo(DESK.x + DESK.w - 10, DESK.cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
     // Draw miniature blueprint guide paths
     for (let pIdx = 0; pIdx < state.paths.length; pIdx++) {
       const pathIds = state.paths[pIdx];

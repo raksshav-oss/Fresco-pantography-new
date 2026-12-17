@@ -92,6 +92,15 @@
     return true;
   }
 
+  function getCarriageInfo(state) {
+    return {
+      offsetX: state.tide.carriageOffsetX || 0,
+      offsetY: state.tide.carriageOffsetY || 0,
+      isSliding: Boolean(state.tide.carriageAmpX || state.tide.carriageAmpY),
+      mirror: state.pantograph.mirror
+    };
+  }
+
   function updatePantograph(state, dt) {
     const p = state.pantograph;
     // Smooth scale transition so linkage glides cleanly
@@ -133,6 +142,7 @@
     setScale,
     cycleScale,
     toggleMirror,
+    getCarriageInfo,
     updatePantograph
   };
 
