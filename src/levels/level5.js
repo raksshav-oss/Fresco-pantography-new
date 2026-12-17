@@ -57,6 +57,75 @@
         arcPoints(795, 360, 215, 155, Math.PI, 0, 8, { scaleReq: 2.5, mirrorReq: false, showBadge: true }),
         arcPoints(795, 360, 215, 155, 0, Math.PI, 8, { scaleReq: 2.5, mirrorReq: true })
       ]
+    },
+    {
+      level: 5,
+      phase: 3,
+      name: 'Floodgate Fresco',
+      hint: 'Quick Ebb/Flood gate flips! Scoop droplets between surge zones and hardening crusts.',
+      defaultScale: 2.0,
+      availableScales: [2.0, 2.5],
+      allowMirror: true,
+      hitRadius: 20,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 7.5, carriageAmpX: 28, driftAmpX: 18 },
+      plaster: {
+        startMoisture: 85,
+        drainRate: 3.1,
+        crusts: [
+          { x: 795, y: 260, startRadius: 12, maxRadius: 34, growthRate: 1.1 },
+          { x: 795, y: 460, startRadius: 12, maxRadius: 34, growthRate: 1.1 }
+        ],
+        droplets: [
+          { x: 645, y: 360, restore: 20 },
+          { x: 945, y: 360, restore: 20 }
+        ]
+      },
+      gates: [
+        { x: 685, y: 170, w: 18, h: 115, openOn: 'ebb' },
+        { x: 887, y: 435, w: 18, h: 115, openOn: 'flood' }
+      ],
+      surgeZones: [
+        { x: 540, y: 335, w: 510, h: 50, fx: 210, fy: 0 }
+      ],
+      strokes: [
+        linePoints(530, 210, 650, 210, 4, { scaleReq: 2.0, tideReq: 'ebb' }),
+        linePoints(530, 210, 530, 495, 5, { scaleReq: 2.0 }),
+        linePoints(940, 505, 1060, 505, 4, { scaleReq: 2.5, tideReq: 'flood', showBadge: true }),
+        linePoints(1060, 210, 1060, 505, 5, { scaleReq: 2.5 })
+      ]
+    },
+    {
+      level: 5,
+      phase: 4,
+      name: 'Twin-Tower Vault',
+      hint: 'Dual split-lane towers with mirrored buttresses and sliding timber scaffolds!',
+      defaultScale: 2.0,
+      availableScales: [1.5, 2.0, 3.0],
+      allowMirror: true,
+      hitRadius: 19,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 8.0, carriageAmpX: 28, carriageAmpY: 16, driftAmpX: 16 },
+      plaster: {
+        drainRate: 2.85,
+        crusts: [
+          { x: 795, y: 360, startRadius: 14, maxRadius: 36, growthRate: 1.0 }
+        ],
+        droplets: [
+          { x: 795, y: 195, restore: 18 },
+          { x: 795, y: 525, restore: 18 }
+        ]
+      },
+      obstacles: [
+        { type: 'moving_beam', x: 605, y: 350, w: 85, h: 16, ampY: 85, speed: 1.7 },
+        { type: 'moving_beam', x: 900, y: 350, w: 85, h: 16, ampY: 85, speed: 1.7, phase: Math.PI }
+      ],
+      strokes: [
+        linePoints(515, 210, 515, 510, 6, { scaleReq: 3.0, tideReq: 'ebb', showBadge: true }),
+        linePoints(1075, 210, 1075, 510, 6, { scaleReq: 3.0, tideReq: 'flood', showBadge: true }),
+        arcPoints(795, 265, 115, 75, Math.PI, 0, 6, { scaleReq: 1.5, mirrorReq: false, showBadge: true }),
+        arcPoints(795, 455, 115, 75, 0, Math.PI, 6, { scaleReq: 2.0, mirrorReq: true })
+      ]
     }
   ];
 
