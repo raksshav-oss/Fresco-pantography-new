@@ -126,6 +126,79 @@
         arcPoints(795, 265, 115, 75, Math.PI, 0, 6, { scaleReq: 1.5, mirrorReq: false, showBadge: true }),
         arcPoints(795, 455, 115, 75, 0, Math.PI, 6, { scaleReq: 2.0, mirrorReq: true })
       ]
+    },
+    {
+      level: 5,
+      phase: 5,
+      name: "Maestro's Trial",
+      hint: 'Rapid Ebb/Flood cycles, three scales, pendulums, and creeping crusts!',
+      defaultScale: 1.5,
+      availableScales: [1.5, 2.0, 2.5, 3.0],
+      allowMirror: true,
+      hitRadius: 19,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 7.5, carriageAmpX: 30, carriageAmpY: 16, driftAmpX: 18 },
+      plaster: {
+        startMoisture: 88,
+        drainRate: 3.15,
+        crusts: [
+          { x: 675, y: 360, startRadius: 12, maxRadius: 34, growthRate: 1.1 },
+          { x: 915, y: 360, startRadius: 12, maxRadius: 34, growthRate: 1.1 }
+        ],
+        droplets: [
+          { x: 795, y: 360, restore: 22 },
+          { x: 795, y: 185, restore: 18 }
+        ]
+      },
+      obstacles: [
+        { type: 'pendulum', pivotX: 795, pivotY: 125, length: 165, speed: 2.2, maxAngle: 0.45, bobRadius: 15 },
+        { type: 'moving_beam', x: 735, y: 495, w: 120, h: 16, ampX: 120, speed: 1.9 }
+      ],
+      strokes: [
+        arcPoints(795, 360, 75, 75, 0, Math.PI * 2, 7, { scaleReq: 1.5, showBadge: true }),
+        linePoints(515, 225, 515, 495, 5, { scaleReq: 3.0, tideReq: 'ebb', showBadge: true }),
+        linePoints(1075, 225, 1075, 495, 5, { scaleReq: 3.0, tideReq: 'flood', showBadge: true }),
+        linePoints(595, 200, 995, 200, 6, { scaleReq: 2.5, showBadge: true })
+      ]
+    },
+    {
+      level: 5,
+      phase: 6,
+      name: 'Sistine Finale — The Grand Dome',
+      hint: 'Phase 30! Complete the Grand Renaissance Cupola across every scale and tide!',
+      defaultScale: 2.0,
+      availableScales: [1.5, 2.0, 2.5, 3.0],
+      allowMirror: true,
+      hitRadius: 20,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 8.0, carriageAmpX: 32, carriageAmpY: 18, driftAmpX: 18 },
+      plaster: {
+        startMoisture: 95,
+        drainRate: 3.0,
+        crusts: [
+          { x: 695, y: 430, startRadius: 12, maxRadius: 32, growthRate: 1.0 },
+          { x: 895, y: 430, startRadius: 12, maxRadius: 32, growthRate: 1.0 }
+        ],
+        droplets: [
+          { x: 615, y: 270, restore: 20 },
+          { x: 975, y: 270, restore: 20 },
+          { x: 795, y: 525, restore: 22 }
+        ]
+      },
+      obstacles: [
+        { type: 'pendulum', pivotX: 795, pivotY: 125, length: 165, speed: 2.0, maxAngle: 0.42, bobRadius: 15 },
+        { type: 'beam', x: 735, y: 345, w: 120, h: 18 }
+      ],
+      surgeZones: [
+        { x: 525, y: 295, w: 540, h: 42, fx: 190, fy: 0 }
+      ],
+      strokes: [
+        arcPoints(795, 360, 82, 82, 0, Math.PI * 2, 8, { scaleReq: 1.5, showBadge: true }),
+        arcPoints(795, 360, 250, 175, Math.PI * 0.92, Math.PI * 0.08, 9, { scaleReq: 3.0, showBadge: true }),
+        linePoints(530, 240, 530, 505, 5, { scaleReq: 2.5, tideReq: 'ebb', showBadge: true }),
+        linePoints(1060, 240, 1060, 505, 5, { scaleReq: 2.5, tideReq: 'flood', showBadge: true }),
+        arcPoints(795, 455, 140, 85, 0, Math.PI, 6, { scaleReq: 2.0, mirrorReq: true })
+      ]
     }
   ];
 
