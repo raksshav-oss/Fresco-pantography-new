@@ -54,6 +54,58 @@
         linePoints(560, 242, 1030, 242, 7, { scaleReq: 2.0 }),
         linePoints(520, 478, 1070, 478, 7, { scaleReq: 3.0, showBadge: true })
       ]
+    },
+    {
+      level: 4,
+      phase: 3,
+      name: 'Triple Scale Vault',
+      hint: 'Switch cleanly across 1.5x, 2.0x, and 3.0x concentric dome tiers!',
+      defaultScale: 1.5,
+      availableScales: [1.5, 2.0, 3.0],
+      allowMirror: true,
+      hitRadius: 20,
+      tide: { enabled: true, period: 9.5, carriageAmpX: 25, driftAmpX: 14 },
+      plaster: {
+        drainRate: 2.55,
+        crusts: [
+          { x: 795, y: 360, startRadius: 12, maxRadius: 34, growthRate: 0.9 }
+        ],
+        droplets: [
+          { x: 605, y: 360, restore: 16 },
+          { x: 985, y: 360, restore: 16 }
+        ]
+      },
+      strokes: [
+        arcPoints(795, 360, 82, 82, 0, Math.PI * 2, 8, { scaleReq: 1.5, showBadge: true }),
+        arcPoints(795, 360, 155, 130, Math.PI, 0, 7, { scaleReq: 2.0, showBadge: true }),
+        arcPoints(795, 360, 275, 185, Math.PI * 0.9, Math.PI * 0.1, 8, { scaleReq: 3.0, showBadge: true })
+      ]
+    },
+    {
+      level: 4,
+      phase: 4,
+      name: 'Split-Lane Pendulums',
+      hint: 'Split-lane Ebb/Flood targets guarded by swinging brass pendulums!',
+      defaultScale: 2.0,
+      availableScales: [2.0, 2.5],
+      allowMirror: true,
+      hitRadius: 20,
+      splitLaneLabel: true,
+      tide: { enabled: true, period: 8.5, carriageAmpX: 28, driftAmpX: 16 },
+      plaster: {
+        drainRate: 2.6,
+        droplets: [{ x: 795, y: 200, restore: 18 }]
+      },
+      obstacles: [
+        { type: 'pendulum', pivotX: 635, pivotY: 130, length: 190, speed: 2.0, maxAngle: 0.5, bobRadius: 16 },
+        { type: 'pendulum', pivotX: 955, pivotY: 130, length: 190, speed: 2.0, maxAngle: 0.5, phase: 2.2, bobRadius: 16 }
+      ],
+      strokes: [
+        linePoints(545, 455, 710, 455, 5, { scaleReq: 2.0, tideReq: 'ebb' }),
+        linePoints(545, 220, 545, 455, 5, { scaleReq: 2.0, tideReq: 'ebb' }),
+        linePoints(880, 455, 1045, 455, 5, { scaleReq: 2.5, tideReq: 'flood', showBadge: true }),
+        linePoints(1045, 220, 1045, 455, 5, { scaleReq: 2.5, tideReq: 'flood' })
+      ]
     }
   ];
 
